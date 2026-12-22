@@ -51,6 +51,28 @@ data
 bash test.sh
 ```
 
+## Common evaluation interface
+`eval_protocol.py` scores one folder of images with the frozen official weights. The interface is the same in every `*-Reproduced` repository.
+```
+python eval_protocol.py --ref_dir REF --query_dir QUERY --out_dir OUT --category bottle --shots 1 --seed 333 --device cuda:0 --img_size 518 --weights visa
+```
+```
+OUT
+├── scores.csv        # filename,image_score (higher = more anomalous)
+├── maps
+    ├── <stem>.npy    # float16 anomaly map, 518x518
+├── run_info.json     # official commit, checkpoint SHA-256, settings, versions, time
+```
+- Zero-shot method: `--ref_dir` and `--shots` are accepted and ignored.
+- `--weights visa` = trained on VisA (use it for MVTec AD), `--weights mvtec` = trained on MVTec AD (use it for every other dataset).
+- The official image score is min-max normalised over all images of a category. `eval_protocol.py` does the same over the query folder, so scores of two different calls are not comparable, and a score can change when other images are added to the folder.
+- Prompts are sampled at random; `--seed` fixes them.
+
+Test it (smoke and determinism test, log: [logs/smoke_test.log](logs/smoke_test.log)):
+```
+python tests/smoke_test.py --mvtec /path/MVTec-AD --device cuda:0
+```
+
 ## Citation:
 If you found Bayes-PFL useful, please cite the original paper (this repository only reproduces it):
 ```
