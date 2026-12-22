@@ -1,0 +1,7 @@
+{
+  "source": "Qu et al., Bayesian Prompt Flow Learning for Zero-Shot Anomaly Detection, CVPR 2025, pp. 30398-30408, Table 1, column Bayes-PFL. All values in %. The paper averages 5 random seeds and prints no std.",
+  "zeroshot_table1": {
+    "mvtec": {"I-AUROC": 92.3, "I-F1max": 93.1, "I-AP": 96.7, "P-AUROC": 91.8, "PRO": 87.4, "P-AP": 48.3},
+    "visa":  {"I-AUROC": 87.0, "I-F1max": 84.1, "I-AP": 89.2, "P-AUROC": 95.6, "PRO": 88.9, "P-AP": 29.8}
+  }
+}
