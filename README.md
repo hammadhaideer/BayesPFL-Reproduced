@@ -7,7 +7,27 @@ The authors' code and weights are not copied here: [reproduction/scripts/fetch_u
 ## Introduction
 Bayes-PFL models the text-prompt space of a frozen CLIP ViT-L/14@336px as a probability distribution. Normalising flows learn an image-specific and an image-agnostic distribution; prompts are sampled from them (Monte Carlo) and ensembled, and a residual cross-attention module aligns the text embeddings with patch features. Weights trained on one industrial dataset are applied to other datasets without further training.
 
-In this reproduction only the evaluation protocol is re-run: the authors' released weights are evaluated, nothing is re-trained. Status: **in progress** - results are added when the runs finish; no number is shown until it comes from a run.
+In this reproduction only the evaluation protocol is re-run: the authors' released weights are evaluated, nothing is re-trained. Status: **reproduced** (all 12 values within 0.62 points of the paper, image AUROC within 0.17).
+
+![](figures/results.png)
+
+## Reproduction results (paper vs reproduced)
+| Dataset | Metric | Shots | Paper | Reproduced (mean ± std over seeds) | Diff |
+|---|---|---|---|---|---|
+| MVTec AD | I-AUROC | 0 | 92.3 | 92.28 ± 0.15 | -0.02 |
+| MVTec AD | I-F1max | 0 | 93.1 | 92.92 ± 0.15 | -0.18 |
+| MVTec AD | I-AP | 0 | 96.7 | 96.17 ± 0.14 | -0.53 |
+| MVTec AD | P-AUROC | 0 | 91.8 | 91.90 ± 0.01 | +0.10 |
+| MVTec AD | PRO | 0 | 87.4 | 87.88 ± 0.08 | +0.48 |
+| MVTec AD | P-AP | 0 | 48.3 | 48.49 ± 0.20 | +0.19 |
+| VisA | I-AUROC | 0 | 87.0 | 87.17 ± 0.24 | +0.17 |
+| VisA | I-F1max | 0 | 84.1 | 83.85 ± 0.33 | -0.25 |
+| VisA | I-AP | 0 | 89.2 | 89.52 ± 0.23 | +0.32 |
+| VisA | P-AUROC | 0 | 95.6 | 95.93 ± 0.04 | +0.33 |
+| VisA | PRO | 0 | 88.9 | 89.52 ± 0.07 | +0.62 |
+| VisA | P-AP | 0 | 29.8 | 29.25 ± 0.18 | -0.55 |
+
+Paper: Table 1, average of five seeds (no std given). Reproduced: seeds 333 and 1 to 4. All values in %. PRO is not computed by the released code; it is computed here with the authors' own definition. Run records, gaps and every deviation are in [reproduction/REPRODUCTION.md](reproduction/REPRODUCTION.md).
 
 ## Running Bayes-PFL (reproduced)
 
@@ -15,6 +35,7 @@ In this reproduction only the evaluation protocol is re-run: the authors' releas
 ```
 git clone https://github.com/hammadhaideer/BayesPFL-Reproduced.git
 cd BayesPFL-Reproduced
+pip install -r reproduction/requirements.txt
 ```
 
 ### Prepare pretrained checkpoints
@@ -50,6 +71,12 @@ data
 ```
 bash test.sh
 ```
+runs MVTec AD and VisA with five seeds (`SMOKE=1 bash test.sh` = one run). Afterwards
+```
+python reproduction/scripts/parse_logs.py
+python reproduction/scripts/make_figure.py
+```
+write `reproduction/tables/summary.csv` and `figures/results.png`.
 
 ## Common evaluation interface
 `eval_protocol.py` scores one folder of images with the frozen official weights. The interface is the same in every `*-Reproduced` repository.
