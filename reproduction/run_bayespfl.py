@@ -6,6 +6,7 @@
 3. The released metric function has the PRO call commented out and prints aupro_px = 0. PRO is computed here on the same smoothed maps
    (gaussian, same sigma) with the definition of the authors' own cal_pro_score; fast_pro is a faster equivalent
    (reproduction/tests/test_fast_pro.py). The values are appended to the authors' log as 'PRO <category>: x' / 'PRO mean: x'.
+4. --save_path is made relative to the code directory: the authors write their CSV to './' + save_path, which fails for absolute paths.
 
 usage: python reproduction/run_bayespfl.py --code code -- <arguments of test.py>
 """
@@ -58,7 +59,11 @@ def main():
             logger.info("PRO %s: %.4f", obj, vals[-1])
         logger.info("PRO mean: %.4f", np.mean(vals))
     M.calcuate_metric_pixel = with_pro
-    sys.argv = ["test.py"] + [x for x in a.rest if x != "--"]
+    rest = [x for x in a.rest if x != "--"]
+    if "--save_path" in rest:
+        i = rest.index("--save_path") + 1
+        rest[i] = os.path.relpath(rest[i], code)
+    sys.argv = ["test.py"] + rest
     runpy.run_path(os.path.join(code, "test.py"), run_name="__main__")
 
 
