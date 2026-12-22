@@ -1,0 +1,17 @@
+# direct dependencies of the authors' code and of the reproduction scripts, as installed for the reported numbers (full list: provenance/pip_freeze.txt)
+torch==2.5.1
+torchvision==0.20.1
+numpy==2.4.4
+pandas==3.0.3
+scipy==1.17.1
+scikit-image==0.26.0
+scikit-learn==1.9.0
+opencv-python==5.0.0.93
+matplotlib==3.11.0
+pillow==12.2.0
+timm==1.0.28
+ftfy==6.3.1
+regex==2026.7.10
+tabulate==0.10.0
+tqdm==4.68.4
+setuptools==80.10.2
