@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+/code/
+/data/
+*.pth
+*.pt
+reproduction/results/raw*
+*.out
